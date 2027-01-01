@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6fc">
+    <meta name="description" content="Maria's biotechnology student portfolio.">
+    <title>Maria | Biotechnology Student</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #29233a;
+        --muted: #716b7d;
+        --purple: #7048c8;
+        --purple-dark: #5532a5;
+        --lavender: #eee8fb;
+        --paper: #fff;
+        --background: #f8f6fc;
+        --line: #e8e2f0;
+        --radius: 1.25rem;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--ink);
+        line-height: 1.65;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 3px solid #aa8bea;
+        outline-offset: 4px;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 3rem));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        border-bottom: 1px solid rgb(232 226 240 / 75%);
+        background: rgb(248 246 252 / 92%);
+        backdrop-filter: blur(14px);
+      }
+
+      .header-inner,
+      .nav-links,
+      .section-heading,
+      .education-card,
+      .contact-card {
+        display: flex;
+        align-items: center;
+      }
+
+      .header-inner {
+        min-height: 76px;
+        justify-content: space-between;
+        gap: 1.5rem;
+      }
+
+      .brand {
+        color: var(--purple-dark);
+        font-size: 1.2rem;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.25rem 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--purple);
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      section {
+        padding-block: 5.5rem;
+        scroll-margin-top: 5rem;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 530px;
+        align-items: center;
+        padding-block: 6rem;
+      }
+
+      .hero::after {
+        position: absolute;
+        z-index: -1;
+        top: 3rem;
+        right: -7rem;
+        width: 410px;
+        aspect-ratio: 1;
+        border: 1px solid #e3d8f6;
+        border-radius: 50%;
+        background: radial-gradient(circle at 45% 45%, #e8defa 0 2%, transparent 2.5% 100%);
+        box-shadow: inset 0 0 0 38px var(--background), inset 0 0 0 39px #ebe4f5,
+          inset 0 0 0 90px var(--background), inset 0 0 0 91px #ebe4f5;
+        content: "";
+        opacity: 0.9;
+      }
+
+      .hero-copy {
+        max-width: 700px;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: var(--purple);
+        font-size: 0.78rem;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 1rem;
+        font-size: clamp(3rem, 8vw, 6.25rem);
+        letter-spacing: -0.075em;
+        line-height: 1.02;
+      }
+
+      h1 span {
+        color: var(--purple);
+      }
+
+      .hero-intro {
+        max-width: 580px;
+        margin-bottom: 2rem;
+        color: var(--muted);
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.7rem 1.25rem;
+        border: 1px solid var(--purple);
+        border-radius: 999px;
+        background: var(--purple);
+        color: white;
+        font-weight: 650;
+        text-decoration: none;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+        background: var(--purple-dark);
+      }
+
+      .section-heading {
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        letter-spacing: -0.055em;
+        line-height: 1.15;
+      }
+
+      .section-number {
+        color: #aa99c8;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+      }
+
+      .about-layout {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 3rem;
+        align-items: start;
+      }
+
+      .about-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.12rem;
+      }
+
+      .placeholder {
+        color: #898292;
+        font-style: italic;
+      }
+
+      .education-card,
+      .project-card,
+      .contact-card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        box-shadow: 0 12px 35px rgb(52 31 88 / 4%);
+      }
+
+      .education-card {
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 1.75rem 2rem;
+      }
+
+      .education-card h3,
+      .project-card h3 {
+        margin-bottom: 0.35rem;
+        font-size: 1.2rem;
+      }
+
+      .education-card p,
+      .project-card p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .education-badge,
+      .project-label {
+        flex: 0 0 auto;
+        border-radius: 999px;
+        background: var(--lavender);
+        color: var(--purple-dark);
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+
+      .education-badge {
+        padding: 0.45rem 0.8rem;
+      }
+
+      .skills-note {
+        margin: -1rem 0 1.5rem;
+        color: var(--muted);
+      }
+
+      .skills-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.8rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .skills-list li {
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.9rem;
+        background: white;
+        font-weight: 600;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .project-card {
+        display: flex;
+        min-height: 205px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+      }
+
+      .project-label {
+        margin-bottom: 1.25rem;
+        padding: 0.3rem 0.65rem;
+      }
+
+      .project-card p {
+        font-size: 0.95rem;
+      }
+
+      .contact-section {
+        padding-bottom: 6.5rem;
+      }
+
+      .contact-card {
+        justify-content: space-between;
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .contact-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .email-link {
+        color: var(--purple-dark);
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+
+      footer {
+        padding-block: 1.5rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-align: center;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      @media (max-width: 700px) {
+        .shell {
+          width: min(100% - 2rem, 540px);
+        }
+
+        .header-inner {
+          min-height: 68px;
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          gap: 0.2rem;
+          padding-block: 0.65rem;
+        }
+
+        .nav-links {
+          justify-content: flex-start;
+          gap: 0.2rem 1rem;
+        }
+
+        .nav-links a {
+          font-size: 0.82rem;
+        }
+
+        section {
+          padding-block: 4rem;
+        }
+
+        .hero {
+          min-height: 470px;
+          padding-block: 5rem;
+        }
+
+        .hero::after {
+          top: 9rem;
+          right: -16rem;
+          width: 330px;
+        }
+
+        .about-layout,
+        .projects-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        .about-layout {
+          gap: 0.75rem;
+        }
+
+        .skills-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .project-card {
+          min-height: 180px;
+        }
+
+        .contact-card,
+        .education-card {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 1rem;
+          padding: 1.4rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#home" aria-label="Maria, home">Maria<span aria-hidden="true">.</span></a>
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero shell" id="home" aria-labelledby="welcome-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Biotechnology student</p>
+          <h1 id="welcome-title">Hello, I’m <span>Maria.</span></h1>
+          <p class="hero-intro">I’m studying Biotechnology at Virtual University.</p>
+          <a class="button" href="#about">Get to know me <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <section class="shell" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <h2 id="about-title">About me</h2>
+          <span class="section-number">01 / 05</span>
+        </div>
+        <div class="about-layout">
+          <p class="eyebrow">A little introduction</p>
+          <p class="about-note"><span class="placeholder">[Add a short introduction about yourself, your interests, and what you enjoy learning.]</span></p>
+        </div>
+      </section>
+
+      <section class="shell" id="education" aria-labelledby="education-title">
+        <div class="section-heading">
+          <h2 id="education-title">Education</h2>
+          <span class="section-number">02 / 05</span>
+        </div>
+        <article class="education-card">
+          <div>
+            <h3>Biotechnology</h3>
+            <p>Virtual University</p>
+          </div>
+          <span class="education-badge">Student</span>
+        </article>
+      </section>
+
+      <section class="shell" id="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <h2 id="skills-title">Skills</h2>
+          <span class="section-number">03 / 05</span>
+        </div>
+        <p class="skills-note">Add your skills here when you’re ready.</p>
+        <ul class="skills-list">
+          <li class="placeholder">[Skill placeholder]</li>
+          <li class="placeholder">[Skill placeholder]</li>
+          <li class="placeholder">[Skill placeholder]</li>
+        </ul>
+      </section>
+
+      <section class="shell" id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Projects</h2>
+          <span class="section-number">04 / 05</span>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-label">Project 01</span>
+            <h3 class="placeholder">[Project title]</h3>
+            <p class="placeholder">[Add a brief description of your project.]</p>
+          </article>
+          <article class="project-card">
+            <span class="project-label">Project 02</span>
+            <h3 class="placeholder">[Project title]</h3>
+            <p class="placeholder">[Add a brief description of your project.]</p>
+          </article>
+          <article class="project-card">
+            <span class="project-label">Project 03</span>
+            <h3 class="placeholder">[Project title]</h3>
+            <p class="placeholder">[Add a brief description of your project.]</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="shell contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="section-heading">
+          <h2 id="contact-title">Contact</h2>
+          <span class="section-number">05 / 05</span>
+        </div>
+        <div class="contact-card">
+          <p>Have a question or want to connect? Send me an email.</p>
+          <a class="email-link" href="mailto:your.email@example.com">your.email@example.com <span class="placeholder">(replace with your email)</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell">
+        <p>© <span id="year">2027</span> Maria · Biotechnology student</p>
+      </div>
+    </footer>
+  </body>
+</html>
